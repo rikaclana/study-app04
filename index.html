@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>こころ検定2級　試験対策_精神解剖生理学基礎2</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans JP / Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              800: '#163b5e',
+              900: '#0f2b46',
+              950: '#091b2d',
+            },
+            teal: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      min-height: 100vh;
+    }
+    .soft-shadow {
+      box-shadow: 0 10px 25px -5px rgba(15, 43, 70, 0.08), 0 4px 10px -2px rgba(15, 43, 70, 0.04);
+    }
+    .btn-lift {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn-lift:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+    .btn-lift:active:not(:disabled) {
+      transform: translateY(0px);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      70% { transform: scale(1.02); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen antialiased">
+
+  <!-- ヘッダー -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="goHome()">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-900 to-teal-600 flex items-center justify-center text-white font-black text-lg shadow-sm shrink-0">
+          2
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-navy-900 truncate">こころ検定2級　試験対策_精神解剖生理学基礎2</h1>
+          <p class="text-[11px] sm:text-xs text-teal-600 font-semibold">4択対策クイズ（全<span id="header-total-count">155</span>問）</p>
+        </div>
+      </div>
+      <div id="header-home-btn" class="hidden shrink-0 ml-2">
+        <button onclick="goHome()" class="text-xs sm:text-sm font-bold text-navy-900 bg-slate-100 hover:bg-teal-50 hover:text-teal-700 px-3 py-2 rounded-lg transition-colors">
+          ホームへ戻る
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテナ -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ==================== ホーム画面 ==================== -->
+    <section id="home-screen" class="animate-fade-in space-y-6">
+
+      <!-- タイトルヒーローカード -->
+      <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-teal-700 rounded-2xl p-6 sm:p-8 text-white soft-shadow relative overflow-hidden">
+        <div class="absolute -right-8 -bottom-8 w-44 h-44 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+        <span class="inline-block bg-teal-500/30 border border-teal-400/40 text-teal-100 text-xs font-bold px-3 py-1 rounded-full mb-3">
+          4択対策クイズ
+        </span>
+        <h2 class="text-xl sm:text-3xl font-black tracking-tight leading-snug mb-2">
+          こころ検定2級　試験対策<br class="sm:hidden"><span class="hidden sm:inline">_</span>精神解剖生理学基礎2
+        </h2>
+        <p class="text-slate-200 text-xs sm:text-sm max-w-2xl leading-relaxed">
+          赤文字の重要語句と各章の小テストを完全網羅した全<span id="hero-total-count">155</span>問の4択問題集。選択肢は毎回シャッフルされ、キーボード操作にも対応しています。
+        </p>
+      </div>
+
+      <!-- 1. 習熟度表示カード -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 soft-shadow border border-slate-100">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-3">
+          <div>
+            <p class="text-xs font-bold text-slate-500 tracking-wider uppercase mb-1">現在の習熟度（正解済み問題数 ÷ 全問題数）</p>
+            <p class="text-sm text-slate-600">
+              <span class="font-bold text-navy-900" id="mastery-count">0</span> / <span id="mastery-total">155</span> 問マスター済み
+            </p>
+          </div>
+          <div class="flex items-baseline">
+            <span class="text-4xl sm:text-5xl font-black text-teal-600 tracking-tight" id="mastery-percent">0</span>
+            <span class="text-xl font-bold text-teal-600 ml-1">%</span>
+          </div>
+        </div>
+        <!-- 横長プログレスバー -->
+        <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden p-0.5">
+          <div id="mastery-bar" class="h-full bg-gradient-to-r from-navy-900 via-teal-600 to-teal-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 2. 統計ボックス（3列） -->
+      <div class="grid grid-cols-3 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl p-4 soft-shadow border border-slate-100 text-center">
+          <p class="text-[11px] sm:text-xs text-slate-500 font-bold mb-1">累計回答数</p>
+          <p class="text-xl sm:text-2xl font-black text-navy-900" id="stat-total">0<span class="text-xs font-medium text-slate-500 ml-0.5">問</span></p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 soft-shadow border border-slate-100 text-center">
+          <p class="text-[11px] sm:text-xs text-slate-500 font-bold mb-1">累計正答率</p>
+          <p class="text-xl sm:text-2xl font-black text-teal-600" id="stat-accuracy">0<span class="text-xs font-medium text-slate-500 ml-0.5">%</span></p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 soft-shadow border border-slate-100 text-center">
+          <p class="text-[11px] sm:text-xs text-slate-500 font-bold mb-1">要復習（誤答）</p>
+          <p class="text-xl sm:text-2xl font-black text-rose-600" id="stat-wrong">0<span class="text-xs font-medium text-slate-500 ml-0.5">問</span></p>
+        </div>
+      </div>
+
+      <!-- 3. ランダム出題 -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 soft-shadow border border-slate-100">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base sm:text-lg font-bold text-navy-900 flex items-center">
+            <span class="w-1.5 h-6 bg-teal-600 rounded-full mr-2.5"></span>
+            ランダム出題
+          </h3>
+          <span class="text-xs text-slate-400 font-medium">実力テスト</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <button onclick="startRandomQuiz(10)" class="btn-lift bg-slate-50 hover:bg-navy-900 text-navy-900 hover:text-white border border-slate-200 hover:border-navy-900 font-bold py-3.5 px-4 rounded-xl text-center">
+            <span class="block text-lg">10問</span>
+            <span class="text-[11px] font-normal opacity-80">サクッと確認</span>
+          </button>
+          <button onclick="startRandomQuiz(20)" class="btn-lift bg-slate-50 hover:bg-navy-900 text-navy-900 hover:text-white border border-slate-200 hover:border-navy-900 font-bold py-3.5 px-4 rounded-xl text-center">
+            <span class="block text-lg">20問</span>
+            <span class="text-[11px] font-normal opacity-80">標準セット</span>
+          </button>
+          <button onclick="startRandomQuiz(50)" class="btn-lift bg-slate-50 hover:bg-navy-900 text-navy-900 hover:text-white border border-slate-200 hover:border-navy-900 font-bold py-3.5 px-4 rounded-xl text-center">
+            <span class="block text-lg">50問</span>
+            <span class="text-[11px] font-normal opacity-80">じっくり演習</span>
+          </button>
+          <button onclick="startRandomQuiz(0)" class="btn-lift bg-gradient-to-br from-navy-900 to-teal-700 text-white shadow-md font-bold py-3.5 px-4 rounded-xl text-center">
+            <span class="block text-lg">全問</span>
+            <span class="text-[11px] font-normal opacity-90" id="btn-all-count">全155問挑戦</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. 章別出題 & 小テスト集中モード -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 soft-shadow border border-slate-100">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base sm:text-lg font-bold text-navy-900 flex items-center">
+            <span class="w-1.5 h-6 bg-navy-900 rounded-full mr-2.5"></span>
+            章別出題・集中モード
+          </h3>
+        </div>
+        <div id="chapter-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- JSで生成 -->
+        </div>
+      </div>
+
+      <!-- 5. 間違えた問題だけ復習 -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 soft-shadow border border-rose-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-navy-900 flex items-center">
+            <span class="w-1.5 h-6 bg-rose-500 rounded-full mr-2.5"></span>
+            間違えた問題だけ復習
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">過去に誤答した問題のみを出題します。正解すると復習リストから解除されます。</p>
+        </div>
+        <button id="btn-review-wrong" onclick="startWrongReview()" class="btn-lift w-full sm:w-auto whitespace-nowrap bg-rose-600 hover:bg-rose-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-bold py-3 px-6 rounded-xl shadow-sm">
+          復習を開始する
+        </button>
+      </div>
+
+      <!-- 6. 学習履歴リセット -->
+      <div class="text-center pt-2 pb-4">
+        <button onclick="openResetModal()" class="text-xs text-slate-400 hover:text-rose-600 underline transition-colors">
+          学習履歴・習熟度・誤答データをリセットする
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== クイズ画面 ==================== -->
+    <section id="quiz-screen" class="hidden animate-fade-in space-y-5">
+      <!-- 進捗ヘッダーカード -->
+      <div class="bg-white rounded-2xl p-4 soft-shadow border border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold mb-2.5">
+          <div class="flex items-center space-x-2">
+            <span id="quiz-chapter-label" class="bg-navy-900 text-white px-2.5 py-1 rounded-md">第01章</span>
+            <span id="quiz-badge" class="hidden bg-teal-100 text-teal-700 px-2 py-0.5 rounded text-[11px]">小テスト</span>
+          </div>
+          <div class="flex items-center space-x-3">
+            <span id="quiz-score-live" class="text-teal-700">正解: 0</span>
+            <span id="quiz-progress-text" class="text-navy-900 text-sm sm:text-base">1 / 10</span>
+          </div>
+        </div>
+        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+          <div id="quiz-progress-bar" class="bg-gradient-to-r from-navy-900 to-teal-500 h-2.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+        </div>
+      </div>
+
+      <!-- 問題文カード -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 soft-shadow border border-slate-100">
+        <p class="text-xs font-bold text-slate-400 tracking-wider mb-3" id="quiz-q-meta">QUESTION 01</p>
+        <p class="text-lg sm:text-xl font-bold text-navy-950 leading-relaxed" id="quiz-question-text">
+          問題文がここに表示されます。
+        </p>
+      </div>
+
+      <!-- 4択選択肢ボタン -->
+      <div id="choices-container" class="grid grid-cols-1 gap-3">
+        <!-- JSで生成 -->
+      </div>
+
+      <!-- 解説・フィードバックカード -->
+      <div id="feedback-card" class="hidden rounded-2xl p-5 sm:p-6 soft-shadow border-2 animate-pop">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center space-x-2">
+            <span id="feedback-icon" class="text-2xl font-black"></span>
+            <span id="feedback-title" class="text-lg sm:text-xl font-black"></span>
+          </div>
+          <span id="feedback-answer-tag" class="text-xs font-bold px-3 py-1 rounded-full"></span>
+        </div>
+        <div class="bg-white/90 rounded-xl p-4 text-sm sm:text-base text-slate-700 leading-relaxed mb-4 border border-slate-200/60" id="feedback-exp">
+          解説文
+        </div>
+        <button id="btn-next" onclick="nextQuestion()" class="btn-lift w-full bg-navy-900 hover:bg-teal-700 text-white font-bold py-4 rounded-xl shadow-md text-base flex items-center justify-center">
+          次の問題へ <span class="hidden sm:inline text-xs font-normal opacity-75 ml-2">(Enter / Space)</span>
+        </button>
+      </div>
+
+      <p class="hidden sm:block text-center text-xs text-slate-400">
+        キーボード操作：数字キー [1]〜[4] で回答 ／ [Enter] または [Space] で次の問題へ
+      </p>
+    </section>
+
+    <!-- ==================== 結果画面 ==================== -->
+    <section id="result-screen" class="hidden animate-fade-in space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-10 soft-shadow border border-slate-100 text-center">
+        <p class="text-sm font-bold text-teal-600 mb-2" id="result-mode-label">演習完了</p>
+        <div class="my-4">
+          <span class="text-5xl sm:text-6xl font-black text-navy-900" id="result-score">0</span>
+          <span class="text-xl font-bold text-slate-400"> / <span id="result-total">10</span> 問正解</span>
+        </div>
+        <div class="inline-block bg-teal-50 text-teal-700 border border-teal-200 font-black text-xl px-5 py-2 rounded-full mb-4" id="result-accuracy">
+          正答率 0%
+        </div>
+        <p class="text-base sm:text-lg font-bold text-slate-700 mb-6" id="result-message">お疲れ様でした！</p>
+        <div class="flex flex-col sm:flex-row justify-center gap-3">
+          <button onclick="retryQuiz()" class="btn-lift bg-navy-900 hover:bg-navy-800 text-white font-bold py-3 px-6 rounded-xl shadow-sm">
+            もう一度挑戦
+          </button>
+          <button id="btn-result-review" onclick="startSessionWrongReview()" class="btn-lift bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 px-6 rounded-xl shadow-sm">
+            今回間違えた問題を復習
+          </button>
+          <button onclick="goHome()" class="btn-lift bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 px-6 rounded-xl">
+            ホームへ戻る
+          </button>
+        </div>
+      </div>
+
+      <!-- 今回の誤答一覧 -->
+      <div id="result-wrong-section" class="bg-white rounded-2xl p-5 sm:p-6 soft-shadow border border-rose-100">
+        <h3 class="text-base sm:text-lg font-bold text-rose-700 mb-4 flex items-center">
+          <span class="w-1.5 h-6 bg-rose-500 rounded-full mr-2.5"></span>
+          今回間違えた問題と解説（<span id="result-wrong-count">0</span>問）
+        </h3>
+        <div id="result-wrong-list" class="space-y-4">
+          <!-- JSで生成 -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- リセット確認モーダル -->
+  <div id="reset-modal" class="hidden fixed inset-0 bg-navy-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl p-6 max-w-sm w-full soft-shadow animate-pop">
+      <h4 class="text-lg font-bold text-navy-900 mb-2">学習データをリセットしますか？</h4>
+      <p class="text-sm text-slate-600 mb-6">累計回答数・正答率・習熟度・間違えた問題リストがすべて初期状態に戻ります。</p>
+      <div class="flex justify-end space-x-3">
+        <button onclick="closeResetModal()" class="px-4 py-2 text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg">キャンセル</button>
+        <button onclick="confirmReset()" class="px-4 py-2 text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-lg">リセットする</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- フッター -->
+  <footer class="text-center py-6 text-xs text-slate-400">
+    こころ検定2級　試験対策_精神解剖生理学基礎2（4択対策クイズ）
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 問題データ（全155問：赤文字の重要語句 ＋ 各章小テスト25問）
+    // id: 一意のID, chapter: 章番号(1-5), isQuiz: 小テストフラグ,
+    // q: 問題文, choices: 4択配列, answer: 正解のインデックス(0-3), exp: 解説
+    // =========================================================================
+    const QUESTIONS = [
+      // ==================== 第01章 生化学と心理学（18問：小テスト5＋重要13） ====================
+      { id: 1, chapter: 1, isQuiz: true, q: "染色体において、男女共通のものを何と呼ぶか。", choices: ["常染色体（22組44本）", "性染色体（1組2本）", "環状染色体", "単染色体"], answer: 0, exp: "常染色体は22組44本で男女共通です。性染色体は1組2本で男女で異なります。" },
+      { id: 2, chapter: 1, isQuiz: true, q: "DNAを構成する4つの塩基の組み合わせとして正しいものはどれか。", choices: ["アデニン(A)・グアニン(G)・シトシン(C)・チミン(T)", "アデニン(A)・グアニン(G)・シトシン(C)・ウラシル(U)", "アデニン(A)・グアニン(G)・チミン(T)・ウラシル(U)", "アデニン(A)・シトシン(C)・チミン(T)・リボース(R)"], answer: 0, exp: "DNAの4つの塩基はA・G・C・Tです。ウラシル(U)はRNAに含まれる塩基です。" },
+      { id: 3, chapter: 1, isQuiz: true, q: "精神疾患の中でも、特に遺伝的要素が強いとされているものはどれか。", choices: ["統合失調症", "適応障害", "パニック症", "身体症状症"], answer: 0, exp: "統合失調症は遺伝的要素が強いと判明していますが、養育などの環境的要因にも強く依存します。" },
+      { id: 4, chapter: 1, isQuiz: true, q: "心理学において、遺伝的要因と合わせて重要であるとされている要素はどれか。", choices: ["環境的要因", "体格的要因", "血液型的要因", "気象的要因"], answer: 0, exp: "遺伝と心理的要因の関係では、遺伝だけでなく環境的要因も考慮する必要があります。" },
+      { id: 5, chapter: 1, isQuiz: true, q: "特に脳の働きと関連が深い栄養素はどれか。", choices: ["糖質", "脂質", "タンパク質", "ビタミン"], answer: 0, exp: "脳のニューロンは糖質から得られるブドウ糖（グルコース）を主な燃料として活動しています。" },
+      { id: 6, chapter: 1, isQuiz: false, q: "人間の身体のほとんど全ての細胞に存在する染色体の合計数はどれか。", choices: ["23組46本（父親から23本、母親から23本）", "22組44本（父親から22本、母親から22本）", "24組48本（父親から24本、母親から24本）", "20組40本（父親から20本、母親から20本）"], answer: 0, exp: "常染色体22組44本と性染色体1組2本を合わせて合計23組46本です。" },
+      { id: 7, chapter: 1, isQuiz: false, q: "男性の性染色体の組み合わせはどれか。", choices: ["X染色体1つとY染色体1つ（XY）", "X染色体2つ（XX）", "Y染色体2つ（YY）", "X染色体1つのみ（X）"], answer: 0, exp: "性染色体は1組2本で、男性はXY、女性はXXで構成されます。" },
+      { id: 8, chapter: 1, isQuiz: false, q: "女性の性染色体の組み合わせはどれか。", choices: ["X染色体2つ（XX）", "X染色体1つとY染色体1つ（XY）", "Y染色体2つ（YY）", "X染色体3つ（XXX）"], answer: 0, exp: "女性はX染色体が2つ（XX）で構成されています。" },
+      { id: 9, chapter: 1, isQuiz: false, q: "RNAを構成する4つの塩基で、DNAのチミン(T)の代わりに含まれるものはどれか。", choices: ["ウラシル(U)", "アデニン(A)", "グアニン(G)", "シトシン(C)"], answer: 0, exp: "RNAの塩基はアデニン(A)・グアニン(G)・シトシン(C)・ウラシル(U)の4種類です。" },
+      { id: 10, chapter: 1, isQuiz: false, q: "心理的な要因（認知・感情・パーソナリティなど）が単一ではなく多くの遺伝子の影響を受けることを何と呼ぶか。", choices: ["多因子遺伝", "単因子遺伝", "伴性遺伝", "突然変異"], answer: 0, exp: "人間の心理的要因は、多くの遺伝子の影響による多因子遺伝によるものです。" },
+      { id: 11, chapter: 1, isQuiz: false, q: "細胞質内にあり、RNAの塩基配列を基にタンパク質を合成する器官はどれか。", choices: ["リボソーム", "ミトコンドリア", "核小体", "ゴルジ体"], answer: 0, exp: "DNAから情報が転写されたRNAが細胞質へ移動し、リボソームでタンパク質が合成されます。" },
+      { id: 12, chapter: 1, isQuiz: false, q: "筋肉・内臓・皮膚・血液などの身体各部位を作る材料となる栄養素はどれか。", choices: ["タンパク質", "脂質", "糖質", "ミネラル"], answer: 0, exp: "タンパク質は主に肉・魚・卵などに多く含まれ、身体の各部位を作る材料となります。" },
+      { id: 13, chapter: 1, isQuiz: false, q: "身体的な運動の際のエネルギー源として利用される代表的な栄養素はどれか。", choices: ["脂質", "タンパク質", "ビタミン", "水分"], answer: 0, exp: "脂質はエネルギーとして利用され、特に身体的な運動の際の燃料となります。" },
+      { id: 14, chapter: 1, isQuiz: false, q: "脳のニューロンが主な燃料として消費する糖質はどれか。", choices: ["ブドウ糖（グルコース）", "果糖（フルクトース）", "乳糖（ラクトース）", "麦芽糖（マルトース）"], answer: 0, exp: "知的作業や自制心を要する課題ではブドウ糖が大量に消費されます。" },
+      { id: 15, chapter: 1, isQuiz: false, q: "ビタミンA・D・E・Kのように油に溶けやすいビタミンを何と呼ぶか。", choices: ["脂溶性ビタミン", "水溶性ビタミン", "必須ビタミン", "電解質ビタミン"], answer: 0, exp: "ビタミンA・D・E・Kは脂溶性ビタミンで、油で炒めて食べることで効率よく摂取できます。" },
+      { id: 16, chapter: 1, isQuiz: false, q: "ビタミンB・Cのように水に溶けやすく、過剰摂取しても体外に排出されやすいビタミンはどれか。", choices: ["水溶性ビタミン", "脂溶性ビタミン", "ミネラル", "補酵素"], answer: 0, exp: "水溶性ビタミンは水分と一緒に体外へ排出されやすく、深刻な害が発生することが少ないです。" },
+      { id: 17, chapter: 1, isQuiz: false, q: "水に溶けると電気を通す性質を持ち、細胞の浸透圧調整や筋肉・神経の働きをサポートするミネラルは何か。", choices: ["電解質", "脂溶性物質", "炭水化物", "アミノ酸"], answer: 0, exp: "カルシウム・マグネシウム・ナトリウム・カリウムなどのミネラルは電解質です。" },
+      { id: 18, chapter: 1, isQuiz: false, q: "人間の身体の約何％が水分で構成されているか。", choices: ["約60％", "約30％", "約45％", "約80％"], answer: 0, exp: "人間の身体の約60%は水分で構成されており、ミネラルの機能維持にも不可欠です。" },
+
+      // ==================== 第02章 ストレス学基礎（14問：小テスト5＋重要9） ====================
+      { id: 19, chapter: 2, isQuiz: true, q: "ストレッサーに対する抵抗の結果として現れるものを何と呼ぶか。", choices: ["ストレス反応", "ストレッサー", "汎適応症候群", "ホメオスタシス"], answer: 0, exp: "原因となるものがストレッサー、抵抗の結果として現れるものがストレス反応です。" },
+      { id: 20, chapter: 2, isQuiz: true, q: "ストレスの科学的研究の第一人者は誰か。", choices: ["ハンス・セリエ", "ウォルター・キャノン", "ヘルマン・エビングハウス", "ウィリアム・ジェームズ"], answer: 0, exp: "生理学者のハンス・セリエがストレス研究の第一人者です。" },
+      { id: 21, chapter: 2, isQuiz: true, q: "人間の生理的機能が警告期、抵抗期、疲憊期という順に変化することを何と呼ぶか。", choices: ["汎適応症候群", "過換気症候群", "小心臓症候群", "VDT症候群"], answer: 0, exp: "セリエは警告期→抵抗期→疲憊期の3段階の変化を汎適応症候群とよびました。" },
+      { id: 22, chapter: 2, isQuiz: true, q: "ストレス反応の結果が呼吸器系（肺など）に強く影響した場合に発症する可能性のある疾患はどれか。", choices: ["過換気症候群", "胃潰瘍", "糖尿病", "メニエール病"], answer: 0, exp: "胃に影響した場合は胃潰瘍、呼吸器系に影響した場合は過換気症候群となる可能性があります。" },
+      { id: 23, chapter: 2, isQuiz: true, q: "ストレッサーの程度は課題の困難さと関係し、適度なストレッサーが存在するという仮説はどれか。", choices: ["ヤーキーズ・ドッドソンの法則", "汎適応症候群", "門関制御説", "反対色説"], answer: 0, exp: "課題の難易度に応じて適度なストレッサーが効率を高めるという法則です。" },
+      { id: 24, chapter: 2, isQuiz: false, q: "ストレスの原因となる出来事や刺激のことを何と呼ぶか。", choices: ["ストレッサー", "ストレス反応", "抵抗力", "防衛機制"], answer: 0, exp: "身体的・精神的な安定に影響を与える出来事の原因をストレッサーと呼びます。" },
+      { id: 25, chapter: 2, isQuiz: false, q: "セリエによるストレッサーの4分類のうち、「寒冷・騒音・放射線など」はどれに該当するか。", choices: ["物理的ストレッサー", "化学的ストレッサー", "生物的ストレッサー", "心理的ストレッサー"], answer: 0, exp: "寒冷・騒音・放射線などは物理的ストレッサーに分類されます。" },
+      { id: 26, chapter: 2, isQuiz: false, q: "セリエによるストレッサーの4分類のうち、「薬物・化学物質など」はどれに該当するか。", choices: ["化学的ストレッサー", "物理的ストレッサー", "生物的ストレッサー", "心理的ストレッサー"], answer: 0, exp: "薬物や化学物質などは化学的ストレッサーに分類されます。" },
+      { id: 27, chapter: 2, isQuiz: false, q: "セリエによるストレッサーの4分類のうち、「炎症・感染・カビなど」はどれに該当するか。", choices: ["生物的ストレッサー", "物理的ストレッサー", "化学的ストレッサー", "心理的ストレッサー"], answer: 0, exp: "炎症・感染・カビなどは生物的ストレッサーに分類されます。" },
+      { id: 28, chapter: 2, isQuiz: false, q: "セリエによるストレッサーの4分類のうち、「怒り・緊張・不安・喪失など」はどれに該当するか。", choices: ["心理的ストレッサー", "物理的ストレッサー", "化学的ストレッサー", "生物的ストレッサー"], answer: 0, exp: "怒り・緊張・不安・喪失などは心理的ストレッサーに分類されます。" },
+      { id: 29, chapter: 2, isQuiz: false, q: "汎適応症候群において、ストレッサーの出現により一時的に抵抗力が低下する段階はどれか。", choices: ["警告期", "抵抗期", "疲憊期", "回復期"], answer: 0, exp: "ストレッサー出現直後に一時的に抵抗力が低下するのが警告期です。" },
+      { id: 30, chapter: 2, isQuiz: false, q: "汎適応症候群において、身体が適応しようとして抵抗力が上がる段階はどれか。", choices: ["抵抗期", "警告期", "疲憊期", "停止期"], answer: 0, exp: "警告期の後、身体が適応しようと抵抗力が上昇するのが抵抗期です。" },
+      { id: 31, chapter: 2, isQuiz: false, q: "汎適応症候群において、身体が限界に達し再び抵抗力が低下する段階はどれか。", choices: ["疲憊期", "警告期", "抵抗期", "覚醒期"], answer: 0, exp: "ストレッサーが長期間継続して限界に達するのが疲憊期です。" },
+      { id: 32, chapter: 2, isQuiz: false, q: "ストレス反応の結果が胃に強く影響した場合に発症する可能性がある疾患はどれか。", choices: ["胃潰瘍", "過換気症候群", "気管支喘息", "甲状腺機能亢進症"], answer: 0, exp: "ストレス反応が胃に強く影響すると胃潰瘍となる可能性があります。" },
+
+      // ==================== 第03章 解剖生理学（79問：小テスト5＋重要74） ====================
+      { id: 33, chapter: 3, isQuiz: true, q: "副腎・甲状腺・下垂体などの器官をまとめて何と呼ぶか。", choices: ["内分泌系", "消化器系", "循環器系", "感覚器系"], answer: 0, exp: "血液中に様々なホルモンを分泌する器官をまとめて内分泌系と呼びます。" },
+      { id: 34, chapter: 3, isQuiz: true, q: "膵臓における血糖のコントロール機能に障害が起きる疾患はどれか。", choices: ["糖尿病", "胃潰瘍", "過敏性腸症候群", "メニエール病"], answer: 0, exp: "ストレスは血糖値を上昇させるため、心身症としての糖尿病を発症することがあります。" },
+      { id: 35, chapter: 3, isQuiz: true, q: "一般的に診察室血圧と家庭血圧では、どちらの方が高いか。", choices: ["診察室血圧", "家庭血圧", "常に同じ値である", "年齢によって逆転する"], answer: 0, exp: "医療機関での測定は緊張などの条件反応が生じるため、診察室血圧の方が高くなりやすいです。" },
+      { id: 36, chapter: 3, isQuiz: true, q: "出産・授乳に影響を及ぼすとされる分泌ホルモンはどれか。", choices: ["オキシトシン", "バソプレシン", "メラトニン", "グルカゴン"], answer: 0, exp: "視床下部下垂体から分泌され、対人関係での信頼感や幸福感にも関わるホルモンです。" },
+      { id: 37, chapter: 3, isQuiz: true, q: "宣言的記憶（意味記憶・エピソード記憶）に関連する脳の部位はどれか。", choices: ["海馬", "扁桃体", "脳梁", "帯状回"], answer: 0, exp: "大脳辺縁系にある海馬が宣言的記憶に深く関わっています。" },
+      { id: 38, chapter: 3, isQuiz: false, q: "皮膚や粘膜などの身体表面を覆う組織はどれか。", choices: ["上皮組織", "支持組織", "筋組織", "神経組織"], answer: 0, exp: "上皮組織は細胞間が非常に密着しており、身体表面を覆っています。" },
+      { id: 39, chapter: 3, isQuiz: false, q: "骨組織・軟骨組織・結合組織など身体を支える組織はどれか。", choices: ["支持組織", "上皮組織", "筋組織", "神経組織"], answer: 0, exp: "支持組織は細胞間の隙間が多く、身体を支える働きをします。" },
+      { id: 40, chapter: 3, isQuiz: false, q: "心臓を構成する筋組織はどれか。", choices: ["心筋組織", "骨格筋組織", "平滑筋組織", "神経筋組織"], answer: 0, exp: "筋組織には骨格筋・心筋・平滑筋の3種類があり、心臓は心筋組織で構成されます。" },
+      { id: 41, chapter: 3, isQuiz: false, q: "内臓や消化管を構成する筋組織はどれか。", choices: ["平滑筋組織", "骨格筋組織", "心筋組織", "結合筋組織"], answer: 0, exp: "内臓や消化管、血管壁などは不随意筋である平滑筋組織で構成されます。" },
+      { id: 42, chapter: 3, isQuiz: false, q: "身体疾患のうち、発症や経過にストレスや心理社会的要因が密接に関与するものはどれか。", choices: ["心身症", "精神疾患", "感染症", "外傷性疾患"], answer: 0, exp: "ただし、うつ病などの精神疾患に伴う身体症状は心身症から除外されます。" },
+      { id: 43, chapter: 3, isQuiz: false, q: "唾液に含まれ、糖質の化学的消化を行う酵素はどれか。", choices: ["アミラーゼ", "リパーゼ", "トリプシン", "ペプシン"], answer: 0, exp: "口腔内で歯による物理的消化と、唾液中のアミラーゼによる糖質の化学的消化が行われます。" },
+      { id: 44, chapter: 3, isQuiz: false, q: "食物を飲み込む動作を何と呼ぶか。", choices: ["嚥下", "蠕動", "咀嚼", "排泄"], answer: 0, exp: "嚥下により食物は食道を通って胃に送られます。" },
+      { id: 45, chapter: 3, isQuiz: false, q: "十二指腸に分泌され、三大栄養素のすべてを分解する消化液の組み合わせはどれか。", choices: ["胆汁と膵液", "唾液と胃液", "胃液と胆汁", "唾液と膵液"], answer: 0, exp: "十二指腸では胆汁と膵液が分泌され、タンパク質・脂質・糖質のすべてが分解・消化されます。" },
+      { id: 46, chapter: 3, isQuiz: false, q: "十二指腸・空腸・回腸の3つを合わせて何と呼ぶか。", choices: ["小腸", "大腸", "結腸", "消化管"], answer: 0, exp: "小腸は十二指腸・空腸・回腸の3つからなります。" },
+      { id: 47, chapter: 3, isQuiz: false, q: "小腸の表面にあり、栄養を効率的に吸収するためのビロード状の突起は何か。", choices: ["絨毛", "虫垂", "腎小体", "髄鞘"], answer: 0, exp: "絨毛と微絨毛により小腸の表面積は約30㎡にもなります。" },
+      { id: 48, chapter: 3, isQuiz: false, q: "盲腸・結腸・直腸の3つで構成される器官はどれか。", choices: ["大腸", "小腸", "膵臓", "肝臓"], answer: 0, exp: "大腸の結腸では主に水分の吸収が行われ、便が形成されます。" },
+      { id: 49, chapter: 3, isQuiz: false, q: "小腸と大腸が収縮と弛緩を繰り返して食物を送る運動はどれか。", choices: ["蠕動運動", "嚥下運動", "緩徐運動", "反射運動"], answer: 0, exp: "平滑筋の収縮と弛緩による蠕動運動によって食物が運ばれます。" },
+      { id: 50, chapter: 3, isQuiz: false, q: "腸からの毛細血管が集まり、肝臓へとつながる静脈はどれか。", choices: ["門脈", "胸管", "大静脈", "肺静脈"], answer: 0, exp: "糖質とアミノ酸は毛細血管→門脈→肝臓へと運ばれます。" },
+      { id: 51, chapter: 3, isQuiz: false, q: "肝臓で栄養素とともに血液中に含まれる毒素を処理することを何と呼ぶか。", choices: ["解毒", "消化", "吸収", "濾過"], answer: 0, exp: "肝臓は栄養の貯蔵・変換だけでなく解毒作用も担います。" },
+      { id: 52, chapter: 3, isQuiz: false, q: "胆汁に含まれる色素で、脾臓で破壊された赤血球のヘモグロビンから作られるものはどれか。", choices: ["ビリルビン", "グリコーゲン", "グルコース", "フィブリノゲン"], answer: 0, exp: "胆汁は肝臓で作られ、ビリルビンという色素を含みます。" },
+      { id: 53, chapter: 3, isQuiz: false, q: "膵臓にあり、ホルモンを血中に分泌する内分泌部はどれか。", choices: ["膵島（ランゲルハンス島）", "腎乳頭", "副甲状腺", "線条体"], answer: 0, exp: "ランゲルハンス島はA細胞・B細胞・D細胞の3種類の細胞で構成されます。" },
+      { id: 54, chapter: 3, isQuiz: false, q: "膵島のA細胞(α細胞)から分泌され、血糖値を上昇させるホルモンはどれか。", choices: ["グルカゴン", "インスリン", "ソマトスタチン", "オキシトシン"], answer: 0, exp: "グルカゴンは肝臓のグリコーゲンをグルコースに分解して血糖値を上げます。" },
+      { id: 55, chapter: 3, isQuiz: false, q: "膵島のB細胞(β細胞)から分泌され、血糖値を低下させるホルモンはどれか。", choices: ["インスリン", "グルカゴン", "ソマトスタチン", "アドレナリン"], answer: 0, exp: "インスリンはグルコースをグリコーゲンに変換させて血糖値を下げます。" },
+      { id: 56, chapter: 3, isQuiz: false, q: "膵島のD細胞(δ細胞)から分泌され、A・B細胞からのホルモン分泌を調整するホルモンはどれか。", choices: ["ソマトスタチン", "グルカゴン", "インスリン", "カルシトニン"], answer: 0, exp: "ソマトスタチンはグルカゴンとインスリンの分泌機能を調整します。" },
+      { id: 57, chapter: 3, isQuiz: false, q: "胃潰瘍・十二指腸潰瘍の患者の92〜97%に感染が認められる菌はどれか。", choices: ["ヘリコバクター・ピロリ菌", "大腸菌", "黄色ブドウ球菌", "結核菌"], answer: 0, exp: "ピロリ菌に感染するとストレスに対する粘膜の抵抗力が低下します。" },
+      { id: 58, chapter: 3, isQuiz: false, q: "過敏性腸症候群（IBS）の4つの下位分類に含まれないものはどれか。", choices: ["血便型", "便秘型", "下痢型", "混合型・分類不能型"], answer: 0, exp: "IBSの4分類は便秘型・下痢型・混合型・分類不能型です。" },
+      { id: 59, chapter: 3, isQuiz: false, q: "鼻腔・咽頭・喉頭・気管・気管支をまとめて何と呼ぶか。", choices: ["気道", "消化管", "血管", "尿道"], answer: 0, exp: "鼻腔〜気管支までの空気の通り道をまとめて気道と呼びます。" },
+      { id: 60, chapter: 3, isQuiz: false, q: "肺の末端にある小さな袋状の器官で、酸素と二酸化炭素を交換する場所はどれか。", choices: ["肺胞", "気管", "横隔膜", "耳小骨"], answer: 0, exp: "肺胞の壁面の毛細血管でガス交換が行われます。" },
+      { id: 61, chapter: 3, isQuiz: false, q: "過換気症候群へのかつての対応法で、現在は低酸素症の危険性から推奨されないものはどれか。", choices: ["紙袋再呼吸法", "腹式呼吸法", "自律訓練法", "バイオフィードバック"], answer: 0, exp: "二酸化炭素濃度が改善する前に低酸素症などを起こす危険があるため注意喚起されています。" },
+      { id: 62, chapter: 3, isQuiz: false, q: "気管支喘息において、発作を直接引き起こす要因を何と呼ぶか。", choices: ["誘発因子", "準備因子", "増悪因子", "規定因子"], answer: 0, exp: "誘発因子＝発作を起こす、準備因子＝きっかけを作る、増悪因子＝悪化・持続させる。" },
+      { id: 63, chapter: 3, isQuiz: false, q: "心臓から血液を送り出す血管はどれか。", choices: ["動脈（肺動脈・大動脈）", "静脈（肺静脈・大静脈）", "リンパ管", "胸管"], answer: 0, exp: "心臓から出ていく血管を動脈、戻ってくる血管を静脈と呼びます。" },
+      { id: 64, chapter: 3, isQuiz: false, q: "心臓に血液を戻す血管はどれか。", choices: ["静脈（肺静脈・大静脈）", "動脈（肺動脈・大動脈）", "毛細リンパ管", "胆管"], answer: 0, exp: "心臓へ血液を戻す血管が静脈です。" },
+      { id: 65, chapter: 3, isQuiz: false, q: "右心室→肺動脈→肺→肺静脈→左心房のルートを何と呼ぶか。", choices: ["肺循環", "体循環", "門脈循環", "リンパ循環"], answer: 0, exp: "肺循環は酸素と二酸化炭素を交換するガス交換のルートです。" },
+      { id: 66, chapter: 3, isQuiz: false, q: "左心室→大動脈→全身の毛細血管→静脈→大静脈→右心房のルートを何と呼ぶか。", choices: ["体循環", "肺循環", "脳循環", "微循環"], answer: 0, exp: "体循環は全身に栄養素などを運ぶルートです。" },
+      { id: 67, chapter: 3, isQuiz: false, q: "心臓が収縮している際の血圧（一般に「上」と呼ばれる血圧）はどれか。", choices: ["収縮期血圧（最高血圧）", "拡張期血圧（最低血圧）", "家庭血圧", "脈圧"], answer: 0, exp: "心臓が収縮する際の圧力が収縮期血圧（最高血圧）です。" },
+      { id: 68, chapter: 3, isQuiz: false, q: "心臓が拡張している際の血圧（一般に「下」と呼ばれる血圧）はどれか。", choices: ["拡張期血圧（最低血圧）", "収縮期血圧（最高血圧）", "白衣高血圧", "中心血圧"], answer: 0, exp: "心臓が拡張する際の圧力が拡張期血圧（最低血圧）です。" },
+      { id: 69, chapter: 3, isQuiz: false, q: "家庭血圧は正常値なのに、診察室血圧が高血圧を示す状態はどれか。", choices: ["白衣高血圧", "本態性高血圧", "収縮期高血圧", "神経循環無力症"], answer: 0, exp: "医療機関という環境への条件反応であり、心身症に区分されます。" },
+      { id: 70, chapter: 3, isQuiz: false, q: "血液から赤血球・白血球・血小板などの細胞成分を除外した液体成分はどれか。", choices: ["血漿", "血清", "間質液", "リンパ液"], answer: 0, exp: "血液の液体成分は血漿です。" },
+      { id: 71, chapter: 3, isQuiz: false, q: "血漿からフィブリノゲンやフィブリンを除外した液体はどれか。", choices: ["血清", "血漿", "原尿", "髄液"], answer: 0, exp: "凝固に関わる線維成分を取り除いたものが血清です。" },
+      { id: 72, chapter: 3, isQuiz: false, q: "腎臓の糸球体とボウマン嚢を合わせて何と呼ぶか。", choices: ["腎小体", "ネフロン", "腎盂", "集合管"], answer: 0, exp: "糸球体とボウマン嚢の2つを合わせて腎小体といいます。" },
+      { id: 73, chapter: 3, isQuiz: false, q: "腎小体と尿細管の1対の構造を何と呼ぶか。", choices: ["ネフロン（腎単位）", "腎乳頭", "腎髄質", "腎動脈"], answer: 0, exp: "腎小体と尿細管は必ず1対となっており、ネフロンと呼ばれます。" },
+      { id: 74, chapter: 3, isQuiz: false, q: "人体の体液（全体重の約60%）のうち、最も割合が大きいものはどれか。", choices: ["細胞内液（約40%）", "間質液（約15%）", "血漿・リンパ・髄液（約5%）", "消化液（約10%）"], answer: 0, exp: "細胞内液が約40%、細胞外液が約20%（間質液15%＋血漿等5%）です。" },
+      { id: 75, chapter: 3, isQuiz: false, q: "骨の内部にある髄腔で血液を生成する組織はどれか。", choices: ["骨髄", "軟骨", "膠原線維", "リン酸カルシウム"], answer: 0, exp: "骨格系には造血機能があり、髄腔内の骨髄で血液が作られます。" },
+      { id: 76, chapter: 3, isQuiz: false, q: "意識して動かすことができる骨格筋のような筋肉を何と呼ぶか。", choices: ["随意筋", "不随意筋", "平滑筋", "心筋"], answer: 0, exp: "運動神経と結合し意識的に動かせる骨格筋が随意筋です。" },
+      { id: 77, chapter: 3, isQuiz: false, q: "自律神経によって制御される心筋や平滑筋を何と呼ぶか。", choices: ["不随意筋", "随意筋", "横紋筋", "骨格筋"], answer: 0, exp: "意識とは無関係に自律神経で制御されるのが不随意筋です。" },
+      { id: 78, chapter: 3, isQuiz: false, q: "慢性腰痛の背景にある精神医学的問題を評価する質問紙はどれか。", choices: ["BS-POP", "DSM-5", "NIRS", "EMDR"], answer: 0, exp: "医師用8問・患者用10問で構成される質問紙です。" },
+      { id: 79, chapter: 3, isQuiz: false, q: "松果体から分泌され、概日リズム（サーカディアンリズム）を調節するホルモンはどれか。", choices: ["メラトニン", "オキシトシン", "コルチゾル", "バソプレシン"], answer: 0, exp: "夜間に多く分泌され睡眠・覚醒リズムを調整します。" },
+      { id: 80, chapter: 3, isQuiz: false, q: "甲状腺から分泌され、基礎代謝を亢進（体温向上）させるホルモンはどれか。", choices: ["甲状腺ホルモン", "カルシトニン", "パラトルモン", "アルドステロン"], answer: 0, exp: "過剰になると甲状腺機能亢進症、不足すると低下症になります。" },
+      { id: 81, chapter: 3, isQuiz: false, q: "甲状腺から分泌され、血清カルシウム濃度を低下させるホルモンはどれか。", choices: ["カルシトニン", "パラトルモン", "コルチゾル", "テストステロン"], answer: 0, exp: "体内のカルシウム調整に関わります。" },
+      { id: 82, chapter: 3, isQuiz: false, q: "副甲状腺から分泌され、血清カルシウム濃度を上昇させるホルモンはどれか。", choices: ["パラトルモン", "カルシトニン", "プロラクチン", "エストロゲン"], answer: 0, exp: "カルシトニンとは逆の作用を持ちます。" },
+      { id: 83, chapter: 3, isQuiz: false, q: "副腎皮質から分泌され、ストレスやPTSDとも関連するホルモンはどれか。", choices: ["コルチゾル", "アルドステロン", "インスリン", "オキシトシン"], answer: 0, exp: "大量に分泌されると脳の一部が萎縮しPTSDと関連すると考えられています。" },
+      { id: 84, chapter: 3, isQuiz: false, q: "副腎皮質から分泌され、体内の体液量増加・血圧上昇に関わるホルモンはどれか。", choices: ["アルドステロン", "コルチゾル", "メラトニン", "グルカゴン"], answer: 0, exp: "体液量と血圧の調整に関わるホルモンです。" },
+      { id: 85, chapter: 3, isQuiz: false, q: "網膜にあり、光の明るさに対する感度が高いが色の識別はできない視細胞はどれか。", choices: ["桿体細胞", "錐体細胞", "神経節細胞", "有毛細胞"], answer: 0, exp: "網膜の周辺部分に多く存在し、暗い場所で機能します。" },
+      { id: 86, chapter: 3, isQuiz: false, q: "網膜の中央部に多く、赤・青・緑の色の識別ができる視細胞はどれか。", choices: ["錐体細胞", "桿体細胞", "味細胞", "嗅細胞"], answer: 0, exp: "明るい場所で機能し、色の識別を担当します。" },
+      { id: 87, chapter: 3, isQuiz: false, q: "ディスプレイ画面の長時間注視による心身症はどれか。", choices: ["VDT症候群", "メニエール病", "舌痛症", "線維筋痛症"], answer: 0, exp: "VDTはVisual Digital Terminalsの略です。" },
+      { id: 88, chapter: 3, isQuiz: false, q: "耳の蝸牛の中に存在し、音の振動を神経線維に伝える感覚細胞はどれか。", choices: ["有毛細胞", "錐体細胞", "桿体細胞", "味細胞"], answer: 0, exp: "蝸牛の中のリンパ液の振動を感知します。" },
+      { id: 89, chapter: 3, isQuiz: false, q: "内耳のリンパ液の異常により眩暈・耳鳴り・難聴が生じる疾患はどれか。", choices: ["メニエール病", "眼精疲労", "過換気症候群", "咽喉頭異常感症"], answer: 0, exp: "心理社会的ストレスも代表的な原因の一つです。" },
+      { id: 90, chapter: 3, isQuiz: false, q: "舌の粘膜にあり、味覚を受容する器官はどれか。", choices: ["味蕾", "嗅球", "鼓膜", "硝子体"], answer: 0, exp: "味蕾にある味細胞の表面に味覚受容体があります。" },
+      { id: 91, chapter: 3, isQuiz: false, q: "皮膚で振動覚を受容する神経終末はどれか。", choices: ["パチニ小体", "ルフィニ小体", "自由神経終末", "マイスネル小体"], answer: 0, exp: "パチニ小体は振動覚（振動に対する感覚）を受容します。" },
+      { id: 92, chapter: 3, isQuiz: false, q: "皮膚で圧覚を受容する神経終末はどれか。", choices: ["ルフィニ小体", "パチニ小体", "自由神経終末", "メルケル触覚円盤"], answer: 0, exp: "ルフィニ小体は圧覚（圧力の感覚）を受容します。" },
+      { id: 93, chapter: 3, isQuiz: false, q: "皮膚で痛覚・温覚・冷覚を受容する神経終末はどれか。", choices: ["自由神経終末", "パチニ小体", "ルフィニ小体", "毛包神経終末"], answer: 0, exp: "自由神経終末は痛覚・温覚・冷覚を受容します。" },
+      { id: 94, chapter: 3, isQuiz: false, q: "樹状突起・神経細胞・軸索の3つを合わせて何と呼ぶか。", choices: ["ニューロン", "シナプス", "グリア細胞", "ネフロン"], answer: 0, exp: "樹状突起→神経細胞→軸索の順に電気信号が伝わります。" },
+      { id: 95, chapter: 3, isQuiz: false, q: "軸索の先端にあり、隣の神経細胞へ情報を伝える構造はどれか。", choices: ["シナプス", "髄鞘", "樹状突起", "細胞体"], answer: 0, exp: "シナプス間隙に神経伝達物質が放出されて情報が伝わります。" },
+      { id: 96, chapter: 3, isQuiz: false, q: "精神活動の活性化・快感に関わり、パーキンソン病や統合失調症と関連する神経伝達物質はどれか。", choices: ["ドーパミン", "セロトニン", "GABA", "アセチルコリン"], answer: 0, exp: "大脳基底核内の黒質で生成される神経伝達物質です。" },
+      { id: 97, chapter: 3, isQuiz: false, q: "不安を鎮静化させ睡眠を促進する抑制性の神経伝達物質はどれか。", choices: ["γアミノ酪酸（GABA）", "グルタミン酸", "ノルアドレナリン", "ドーパミン"], answer: 0, exp: "グルタミン酸から生成され、抑制性の働きをします。" },
+      { id: 98, chapter: 3, isQuiz: false, q: "脳幹の縫線核でトリプトファンから生成され、うつ病やパニック症と関連する神経伝達物質はどれか。", choices: ["セロトニン", "ドーパミン", "グリシン", "ヒスタミン"], answer: 0, exp: "脳の活動全般や覚醒状態・ストレスに関わります。" },
+      { id: 99, chapter: 3, isQuiz: false, q: "中枢神経系で軸索の周辺に髄鞘（ずいしょう）を形成する支持細胞はどれか。", choices: ["稀突起膠細胞", "星状膠細胞", "小膠細胞", "シュワン細胞"], answer: 0, exp: "末梢神経系で髄鞘を形成するのはシュワン細胞です。" },
+      { id: 100, chapter: 3, isQuiz: false, q: "脳と脊髄を覆う3層構造の髄膜を、外側から並べた正しい順序はどれか。", choices: ["硬膜・クモ膜・軟膜", "軟膜・クモ膜・硬膜", "クモ膜・硬膜・軟膜", "硬膜・軟膜・クモ膜"], answer: 0, exp: "クモ膜と軟膜の間は脳脊髄液で満たされています。" },
+      { id: 101, chapter: 3, isQuiz: false, q: "大脳皮質のうち、視覚情報の処理を担当する部位はどれか。", choices: ["後頭葉", "側頭葉", "頭頂葉", "前頭葉"], answer: 0, exp: "後頭葉が視覚情報の処理を担当しています。" },
+      { id: 102, chapter: 3, isQuiz: false, q: "大脳皮質のうち、聴覚情報の処理・言語理解を担当する部位はどれか。", choices: ["側頭葉", "後頭葉", "頭頂葉", "前頭葉"], answer: 0, exp: "顔の認識（見ている事物の同定）も側頭葉が担います。" },
+      { id: 103, chapter: 3, isQuiz: false, q: "大脳皮質のうち、言語の発話・状況判断・行動計画を担当する部位はどれか。", choices: ["前頭葉", "頭頂葉", "側頭葉", "後頭葉"], answer: 0, exp: "運動処理や動機づけも前頭葉の重要な機能です。" },
+      { id: 104, chapter: 3, isQuiz: false, q: "大脳辺縁系のうち、不安・恐怖などの感情を司る部位はどれか。", choices: ["扁桃体", "海馬", "脳梁", "帯状回"], answer: 0, exp: "快・不快の判断や古典的条件づけの学習に関わります。" },
+      { id: 105, chapter: 3, isQuiz: false, q: "左右の脳半球（右脳と左脳）を接続し、情報のやり取りをする部位はどれか。", choices: ["脳梁", "海馬", "扁桃体", "視床"], answer: 0, exp: "大脳辺縁系を構成する部位の一つです。" },
+      { id: 106, chapter: 3, isQuiz: false, q: "脊髄反射のうち、熱い物に触れて手を引っ込める反射はどれか。", choices: ["屈曲反射", "伸張反射", "内臓反射", "膝蓋腱反射"], answer: 0, exp: "不意の刺激から逃避するための反射が屈曲反射です。" },
+      { id: 107, chapter: 3, isQuiz: false, q: "脳神経は全部で何対あるか。", choices: ["12対", "31対", "8対", "22対"], answer: 0, exp: "末梢神経系に分類される脳神経は12対です。" },
+      { id: 108, chapter: 3, isQuiz: false, q: "脊髄神経は全部で何対あるか。", choices: ["31対", "12対", "23対", "46対"], answer: 0, exp: "頚8・胸12・腰5・仙5・尾1の合計31対です。" },
+      { id: 109, chapter: 3, isQuiz: false, q: "依存症において、原因物質の摂取を中止した際に生じる症状を何と呼ぶか。", choices: ["離脱", "耐性", "中毒", "渇望"], answer: 0, exp: "中止による生理学的・精神医学的症状の総称が離脱です。" },
+      { id: 110, chapter: 3, isQuiz: false, q: "依存症において、同じ効果を得るために必要な量が増加することを何と呼ぶか。", choices: ["耐性", "離脱", "中毒", "依存"], answer: 0, exp: "耐性ができるとより多くの量を摂取しようとします。" },
+      { id: 111, chapter: 3, isQuiz: false, q: "ストレスにより分泌が増え、簡易キットで測定可能な唾液中の酵素はどれか。", choices: ["αアミラーゼ", "コルチゾル", "リパーゼ", "トリプシン"], answer: 0, exp: "交感神経の影響下にある耳下腺から分泌されます。" },
+
+      // ==================== 第04章 生理心理学と認知心理学（34問：小テスト5＋重要29） ====================
+      { id: 112, chapter: 4, isQuiz: true, q: "感情が発生してから身体的変化が発生するという仮説はどれか。", choices: ["感情の中枢起源説（キャノン・バード説）", "感情の末梢起源説（ジェームズ・ランゲ説）", "ヤーキーズ・ドッドソンの法則", "二段階説"], answer: 0, exp: "「人間は悲しいから泣く」とする説が中枢起源説（キャノン・バード説）です。" },
+      { id: 113, chapter: 4, isQuiz: true, q: "主に知覚された出来事を快・不快のどちらかに判断・評価する脳の部位はどれか。", choices: ["扁桃体（扁桃核）", "海馬", "視床下部", "小脳"], answer: 0, exp: "アーモンドに似た形状をしており、感情の生起に深く関わります。" },
+      { id: 114, chapter: 4, isQuiz: true, q: "睡眠段階のStage 1で発生しはじめる脳波はどれか。", choices: ["θ波", "β波", "α波", "δ波"], answer: 0, exp: "β波やα波が消失し、θ波と緩徐眼球運動(SEM)が出現します。" },
+      { id: 115, chapter: 4, isQuiz: true, q: "Stage 1からStage 4までの睡眠段階を総称して何と呼ぶか。", choices: ["ノンレム睡眠", "レム睡眠", "睡眠慣性", "概日リズム"], answer: 0, exp: "急速眼球運動が発生していない、脳が休息状態の睡眠です。" },
+      { id: 116, chapter: 4, isQuiz: true, q: "概日リズム（サーカディアンリズム）を制御しているホルモンはどれか。", choices: ["メラトニン", "コルチゾル", "オキシトシン", "インスリン"], answer: 0, exp: "起床から約14時間後に松果体から分泌が始まり、光で抑制されます。" },
+      { id: 117, chapter: 4, isQuiz: false, q: "「人間は泣くから悲しいのである」とする身体反応先行の説はどれか。", choices: ["感情の末梢起源説（ジェームズ・ランゲ説）", "感情の中枢起源説（キャノン・バード説）", "三色説", "干渉説"], answer: 0, exp: "身体の変化が先で、後から感情が発生するとする古典的学説です。" },
+      { id: 118, chapter: 4, isQuiz: false, q: "近赤外線分光法（NIRS）を用いて脳の血流を測定し、うつ病などの診断に使う検査はどれか。", choices: ["光トポグラフィー検査", "BS-POP", "EMG検査", "PET検査"], answer: 0, exp: "ヘモグロビンが近赤外線を吸収する性質を利用します。" },
+      { id: 119, chapter: 4, isQuiz: false, q: "完全な覚醒状態で主に出現する、最も振幅が小さく速い脳波はどれか。", choices: ["β波", "α波", "θ波", "δ波"], answer: 0, exp: "β→α→θ→δの順に振幅が大きく遅い波形になります。" },
+      { id: 120, chapter: 4, isQuiz: false, q: "目を閉じて安静にしている状態で主に出現する脳波はどれか。", choices: ["α波", "β波", "θ波", "δ波"], answer: 0, exp: "リラックス状態や閉眼安静時には主にα波が出現します。" },
+      { id: 121, chapter: 4, isQuiz: false, q: "睡眠段階のStage 2で出現する特徴的な脳波はどれか。", choices: ["睡眠紡錘波", "α波", "β波", "δ波"], answer: 0, exp: "Stage 2では緩徐眼球運動が消失し、本格的に眠りに入ります。" },
+      { id: 122, chapter: 4, isQuiz: false, q: "睡眠段階のStage 3およびStage 4で出現する最も振幅が大きく遅い脳波はどれか。", choices: ["δ波", "θ波", "α波", "β波"], answer: 0, exp: "Stage 3では20〜50%未満、Stage 4では50%以上をδ波が占めます。" },
+      { id: 123, chapter: 4, isQuiz: false, q: "睡眠1周期（Stage 1〜Stage REM）は約何分か。", choices: ["約90分", "約30分", "約60分", "約120分"], answer: 0, exp: "約90分周期で浅い睡眠と深い睡眠、レム睡眠を繰り返します。" },
+      { id: 124, chapter: 4, isQuiz: false, q: "起床直後に眠気や疲労感が残る現象を何と呼ぶか。", choices: ["睡眠慣性", "睡眠紡錘波", "時差ぼけ", "概日リズム"], answer: 0, exp: "深い睡眠段階（Stage 3〜4）の途中で無理に覚醒しようとすると生じやすいです。" },
+      { id: 125, chapter: 4, isQuiz: false, q: "レム睡眠中に生じる素早い眼球運動を何と呼ぶか。", choices: ["急速眼球運動（REM）", "緩徐眼球運動（SEM）", "眼振", "明順応"], answer: 0, exp: "REMはRapid Eye Movementの略です。" },
+      { id: 126, chapter: 4, isQuiz: false, q: "昼過ぎの眠気対策として効果的な短時間仮眠の長さはどれか。", choices: ["約20分（Stage 2が数分続く程度）", "約5分（Stage 1のみ）", "約60分（Stage 4まで到達）", "約90分（1周期すべて）"], answer: 0, exp: "深すぎず浅すぎないStage 2で数分過ごすことで作業効率が向上します。" },
+      { id: 127, chapter: 4, isQuiz: false, q: "知覚された出来事を意味ある情報に変換することを何と呼ぶか。", choices: ["符号化", "貯蔵", "検索", "忘却"], answer: 0, exp: "記憶は符号化→貯蔵→検索の過程を経ます。" },
+      { id: 128, chapter: 4, isQuiz: false, q: "忘却曲線を提唱し、無意味綴りで実験を行った心理学者は誰か。", choices: ["エビングハウス", "セリエ", "ヘリング", "ヤング"], answer: 0, exp: "MKW・CXZなどの無意味綴りを用いて保持率の推移を調べました。" },
+      { id: 129, chapter: 4, isQuiz: false, q: "多重貯蔵庫モデルで視覚約0.25秒・聴覚約1秒しか保持されない記憶はどれか。", choices: ["感覚記憶", "短期記憶", "長期記憶", "展望記憶"], answer: 0, exp: "注意が向けられた情報のみが短期記憶へと転送されます。" },
+      { id: 130, chapter: 4, isQuiz: false, q: "短期記憶の容量の制限（平均7個）を何と呼ぶか。", choices: ["マジカルナンバー7プラスマイナス2", "アクセス可能性", "利用可能性", "二段階説"], answer: 0, exp: "最少5桁、最多9桁、平均7桁とされています。" },
+      { id: 131, chapter: 4, isQuiz: false, q: "短期記憶から長期記憶へ情報を転送する操作を何と呼ぶか。", choices: ["リハーサル", "検索", "符号化", "干渉"], answer: 0, exp: "繰り返し覚えようとすることで長期記憶へ転送されます。" },
+      { id: 132, chapter: 4, isQuiz: false, q: "自分が実際に経験・体験した出来事の記憶はどれか。", choices: ["エピソード記憶", "意味記憶", "手続き記憶", "感覚記憶"], answer: 0, exp: "特に人生にとって重要で感情を伴うものは自伝的記憶と呼ばれます。" },
+      { id: 133, chapter: 4, isQuiz: false, q: "一般的な知識や言葉の意味に関する記憶はどれか。", choices: ["意味記憶", "エピソード記憶", "手続き記憶", "展望記憶"], answer: 0, exp: "辞書のように脳内に言葉の意味が記憶されているものです。" },
+      { id: 134, chapter: 4, isQuiz: false, q: "自転車の乗り方など、身体の動かし方や手順に関する記憶はどれか。", choices: ["手続き記憶", "意味記憶", "エピソード記憶", "展望記憶"], answer: 0, exp: "非宣言的記憶に分類され、大人になっても忘れにくいのが特徴です。" },
+      { id: 135, chapter: 4, isQuiz: false, q: "「明日10時に公園へ行く」のような未来の予定に関する記憶はどれか。", choices: ["展望記憶", "回想記憶", "手続き記憶", "意味記憶"], answer: 0, exp: "過去の出来事に関する記憶は回想記憶と呼ばれます。" },
+      { id: 136, chapter: 4, isQuiz: false, q: "短期記憶に備わる、情報を一時的に保持しながら処理する機能はどれか。", choices: ["ワーキングメモリー", "リハーサル", "絶対閾", "暗順応"], answer: 0, exp: "長期記憶にアクセスしながら意味理解などの情報処理を行います。" },
+      { id: 137, chapter: 4, isQuiz: false, q: "各感覚において、感知できる最小の刺激のことを何と呼ぶか。", choices: ["絶対閾", "弁別閾", "明順応", "暗順応"], answer: 0, exp: "刺激の変化を感知できる限界値は弁別閾（丁度可知差異）です。" },
+      { id: 138, chapter: 4, isQuiz: false, q: "感覚刺激が変化したことを感知できる限界値を何と呼ぶか。", choices: ["弁別閾（丁度可知差異）", "絶対閾", "閾下知覚", "感覚記憶"], answer: 0, exp: "「さっきより眩しい」などの違いを感知できる最小変化量です。" },
+      { id: 139, chapter: 4, isQuiz: false, q: "明るい場所から暗い場所へ移った際、徐々に目が慣れる現象はどれか。", choices: ["暗順応（完全順応に約30〜40分）", "明順応（短時間で完了）", "反対色説", "時間説"], answer: 0, exp: "錐体細胞から桿体細胞へ機能が変わる過程で生じます。" },
+      { id: 140, chapter: 4, isQuiz: false, q: "錐体細胞にS・M・Lの3種類があると仮定する色覚説はどれか。", choices: ["三色説（ヤング-ヘルムホルツ説）", "反対色説（ヘリング）", "二段階説", "場所説"], answer: 0, exp: "S(青)・M(緑)・L(赤)の3種類の錐体細胞を仮定しました。" },
+      { id: 141, chapter: 4, isQuiz: false, q: "【黒-白】【青-黄】【赤-緑】の3対6色の構造とする色覚説はどれか。", choices: ["反対色説（ヘリング）", "三色説（ヤング-ヘルムホルツ説）", "場所説", "時間説"], answer: 0, exp: "三色説と反対色説を融合させたのが二段階説です。" },
+      { id: 142, chapter: 4, isQuiz: false, q: "脊髄にある神経関門と脳の中脳水道周囲灰白質（PAG）に関わる痛覚の仮説はどれか。", choices: ["痛みの門関制御説", "二段階説", "場所説", "時間説"], answer: 0, exp: "PAGが活性化すると神経関門がオフになり痛みを感じにくくなります。" },
+      { id: 143, chapter: 4, isQuiz: false, q: "脳波や心拍などの生理状態をモニターで可視化し、自己調節を高める手法はどれか。", choices: ["バイオフィードバック", "自律訓練法", "EMDR", "光トポグラフィー"], answer: 0, exp: "α波の出現を自己調節する訓練などが代表例です。" },
+      { id: 144, chapter: 4, isQuiz: false, q: "「両腕・両脚が重たい」などの言語暗示で副交感神経優位を作るリラクゼーション法はどれか。", choices: ["自律訓練法", "バイオフィードバック", "EMDR", "紙袋再呼吸法"], answer: 0, exp: "背景公式から第一〜第六公式まで順に進めます。" },
+      { id: 145, chapter: 4, isQuiz: false, q: "PTSDに対して有効とされる「眼球運動による脱感作と再処理法」の略称はどれか。", choices: ["EMDR", "NIRS", "ADME", "PMDD"], answer: 0, exp: "Eye Movement Desensitization and Reprocessingの頭文字です。" },
+
+      // ==================== 第05章 薬理学（10問：小テスト5＋重要5） ====================
+      { id: 146, chapter: 5, isQuiz: true, q: "薬剤が人体に及ぼす4つの過程（ADME）の正しい順序はどれか。", choices: ["吸収・分布・代謝・排泄", "吸収・代謝・分布・排泄", "分布・吸収・代謝・排泄", "代謝・吸収・分布・排泄"], answer: 0, exp: "Absorption・Distribution・Metabolism・Excretionの頭文字でADMEです。" },
+      { id: 147, chapter: 5, isQuiz: true, q: "薬剤が皮膚・消化管粘膜などを通過して血液やリンパ液中に入ることを何と呼ぶか。", choices: ["吸収", "分布", "代謝", "排泄"], answer: 0, exp: "経口服用では一般的に空腹時の方が吸収が速く量も多いです。" },
+      { id: 148, chapter: 5, isQuiz: true, q: "外用（塗り薬）と注射では、薬剤の吸収速度が速いのはどちらか。", choices: ["注射", "外用（塗り薬）", "どちらも同じ", "年齢による"], answer: 0, exp: "注射は直接血中に投与するため急速に体内に吸収されます。" },
+      { id: 149, chapter: 5, isQuiz: true, q: "身体内で薬剤の代謝が行われるのは主にどの臓器か。", choices: ["肝臓", "腎臓", "胃", "肺"], answer: 0, exp: "肝臓で酸化・還元・加水分解・抱合などの形式により代謝されます。" },
+      { id: 150, chapter: 5, isQuiz: true, q: "薬剤が尿から排泄される場合に重要な役割を担う臓器はどれか。", choices: ["腎臓", "肝臓", "膵臓", "脾臓"], answer: 0, exp: "腎機能障害があると排泄が低下し、副作用が出やすくなります。" },
+      { id: 151, chapter: 5, isQuiz: false, q: "貧血治療の鉄分を多く含む薬剤とお茶を一緒に飲むと、鉄の吸収を阻害するお茶の成分はどれか。", choices: ["タンニン", "カフェイン", "テアニン", "カテキン"], answer: 0, exp: "お茶に含まれるタンニンと鉄が結合し、吸収が阻害されます。" },
+      { id: 152, chapter: 5, isQuiz: false, q: "血液中に分布した薬剤のうち、薬効を発揮できるのはどちらの状態か。", choices: ["血中で遊離した状態", "血中のタンパク質と結合した状態", "脂肪に溶けた状態", "尿中に排泄された状態"], answer: 0, exp: "タンパク質と結合せず遊離した状態の薬剤が薬効を発揮します。" },
+      { id: 153, chapter: 5, isQuiz: false, q: "肝臓で脂溶性の薬剤を排出しやすい状態に変換した代謝物を何と呼ぶか。", choices: ["水溶性代謝物", "脂溶性代謝物", "有機化合物", "電解質"], answer: 0, exp: "水に溶けにくい脂溶性の薬剤を、排出しやすい水溶性代謝物へ変換します。" },
+      { id: 154, chapter: 5, isQuiz: false, q: "腎機能障害により薬剤が体外に排泄されにくくなると、血中濃度はどうなるか。", choices: ["相対的に増加し、副作用が発生しやすくなる", "相対的に減少し、薬効がなくなる", "変化しない", "直ちに解毒される"], answer: 0, exp: "薬剤が体内に留まるため薬効が増加・持続化し、副作用リスクが高まります。" },
+      { id: 155, chapter: 5, isQuiz: false, q: "薬理学におけるQOLの意味はどれか。", choices: ["生活の質", "生命の量", "薬の効き目", "投与の順序"], answer: 0, exp: "Quality of Life（生活の質）の維持・向上が医学的領域の薬理学の目的です。" }
+    ];
+
+    const CHAPTERS = [
+      { id: 1, name: "第01章 生化学と心理学" },
+      { id: 2, name: "第02章 ストレス学基礎" },
+      { id: 3, name: "第03章 解剖生理学" },
+      { id: 4, name: "第04章 生理心理学と認知心理学" },
+      { id: 5, name: "第05章 薬理学" }
+    ];
+
+    // =========================================================================
+    // 状態管理 & localStorage
+    // =========================================================================
+    const STORAGE_KEY = 'kokoro2_seishin_kaibo_4choice_v1';
+
+    let userStats = {
+      totalAnswered: 0,
+      totalCorrect: 0,
+      masteredIds: [], // 正解済み問題ID（習熟度計算用）
+      wrongIds: []     // 誤答問題ID
+    };
+
+    let currentSession = {
+      modeLabel: '',
+      questions: [],
+      currentIndex: 0,
+      score: 0,
+      wrongList: [],
+      currentShuffledChoices: [],
+      answered: false
+    };
+
+    function loadStats() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          userStats = {
+            totalAnswered: parsed.totalAnswered || 0,
+            totalCorrect: parsed.totalCorrect || 0,
+            masteredIds: Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [],
+            wrongIds: Array.isArray(parsed.wrongIds) ? parsed.wrongIds : []
+          };
+        }
+      } catch (e) {
+        console.error('Failed to load stats:', e);
+      }
+      updateHomeUI();
+    }
+
+    function saveStats() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(userStats));
+      } catch (e) {
+        console.error('Failed to save stats:', e);
+      }
+    }
+
+    function updateHomeUI() {
+      const totalQ = QUESTIONS.length;
+      document.getElementById('header-total-count').textContent = totalQ;
+      document.getElementById('hero-total-count').textContent = totalQ;
+      document.getElementById('btn-all-count').textContent = `全${totalQ}問挑戦`;
+
+      // 習熟度計算
+      const masteredCount = userStats.masteredIds.length;
+      const masteryPct = totalQ > 0 ? Math.round((masteredCount / totalQ) * 100) : 0;
+      document.getElementById('mastery-count').textContent = masteredCount;
+      document.getElementById('mastery-total').textContent = totalQ;
+      document.getElementById('mastery-percent').textContent = masteryPct;
+      document.getElementById('mastery-bar').style.width = `${masteryPct}%`;
+
+      // 統計ボックス
+      document.getElementById('stat-total').innerHTML = `${userStats.totalAnswered}<span class="text-xs font-medium text-slate-500 ml-0.5">問</span>`;
+      const acc = userStats.totalAnswered > 0 ? Math.round((userStats.totalCorrect / userStats.totalAnswered) * 100) : 0;
+      document.getElementById('stat-accuracy').innerHTML = `${acc}<span class="text-xs font-medium text-slate-500 ml-0.5">%</span>`;
+      document.getElementById('stat-wrong').innerHTML = `${userStats.wrongIds.length}<span class="text-xs font-medium text-slate-500 ml-0.5">問</span>`;
+
+      // 誤答復習ボタン
+      const reviewBtn = document.getElementById('btn-review-wrong');
+      if (userStats.wrongIds.length === 0) {
+        reviewBtn.disabled = true;
+        reviewBtn.textContent = '誤答はありません';
+      } else {
+        reviewBtn.disabled = false;
+        reviewBtn.textContent = `復習を開始する（${userStats.wrongIds.length}問）`;
+      }
+    }
+
+    function renderChapterButtons() {
+      const container = document.getElementById('chapter-buttons');
+      const chapterHtml = CHAPTERS.map(ch => {
+        const count = QUESTIONS.filter(q => q.chapter === ch.id).length;
+        return `
+          <button onclick="startChapterQuiz(${ch.id})" class="btn-lift flex items-center justify-between bg-slate-50 hover:bg-teal-50 border border-slate-200 hover:border-teal-400 rounded-xl p-4 text-left transition-colors">
+            <span class="font-bold text-sm sm:text-base text-navy-900">${ch.name}</span>
+            <span class="text-xs font-bold text-teal-700 bg-white border border-teal-200 px-2.5 py-1 rounded-full shrink-0 ml-2">${count}問</span>
+          </button>
+        `;
+      }).join('');
+
+      const quizCount = QUESTIONS.filter(q => q.isQuiz).length;
+      const miniQuizBtn = `
+        <button onclick="startMiniQuizMode()" class="btn-lift flex items-center justify-between bg-gradient-to-r from-teal-600 to-teal-700 hover:from-teal-700 hover:to-navy-900 text-white rounded-xl p-4 text-left shadow-sm">
+          <div>
+            <span class="block font-bold text-sm sm:text-base">小テスト集中モード</span>
+            <span class="text-[11px] text-teal-100">各章の小テスト5問×5章</span>
+          </div>
+          <span class="text-xs font-bold bg-white/20 px-2.5 py-1 rounded-full shrink-0 ml-2">全${quizCount}問</span>
+        </button>
+      `;
+
+      container.innerHTML = chapterHtml + miniQuizBtn;
+    }
+
+    function shuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // =========================================================================
+    // 画面遷移
+    // =========================================================================
+    function showScreen(screenId) {
+      ['home-screen', 'quiz-screen', 'result-screen'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(screenId).classList.remove('hidden');
+
+      const headerBtn = document.getElementById('header-home-btn');
+      if (screenId === 'home-screen') {
+        headerBtn.classList.add('hidden');
+        updateHomeUI();
+      } else {
+        headerBtn.classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      showScreen('home-screen');
+    }
+
+    // =========================================================================
+    // クイズ開始処理
+    // =========================================================================
+    function startRandomQuiz(count) {
+      const pool = count === 0 ? shuffle(QUESTIONS) : shuffle(QUESTIONS).slice(0, count);
+      const label = count === 0 ? `全問ランダム出題（${pool.length}問）` : `ランダム出題（${count}問）`;
+      startSession(label, pool);
+    }
+
+    function startChapterQuiz(chapterId) {
+      const ch = CHAPTERS.find(c => c.id === chapterId);
+      const pool = QUESTIONS.filter(q => q.chapter === chapterId);
+      startSession(ch.name, shuffle(pool));
+    }
+
+    function startMiniQuizMode() {
+      const pool = QUESTIONS.filter(q => q.isQuiz);
+      startSession(`小テスト集中モード（${pool.length}問）`, shuffle(pool));
+    }
+
+    function startWrongReview() {
+      if (userStats.wrongIds.length === 0) return;
+      const pool = QUESTIONS.filter(q => userStats.wrongIds.includes(q.id));
+      startSession(`間違えた問題の復習（${pool.length}問）`, shuffle(pool));
+    }
+
+    function startSessionWrongReview() {
+      if (currentSession.wrongList.length === 0) return;
+      startSession(`今回間違えた問題の復習（${currentSession.wrongList.length}問）`, shuffle(currentSession.wrongList));
+    }
+
+    function retryQuiz() {
+      startSession(currentSession.modeLabel, shuffle(currentSession.questions));
+    }
+
+    function startSession(label, questions) {
+      currentSession = {
+        modeLabel: label,
+        questions: questions,
+        currentIndex: 0,
+        score: 0,
+        wrongList: [],
+        currentShuffledChoices: [],
+        answered: false
+      };
+      showScreen('quiz-screen');
+      renderQuestion();
+    }
+
+    // =========================================================================
+    // クイズ進行・判定
+    // =========================================================================
+    function renderQuestion() {
+      const q = currentSession.questions[currentSession.currentIndex];
+      const total = currentSession.questions.length;
+      const idx = currentSession.currentIndex + 1;
+      const ch = CHAPTERS.find(c => c.id === q.chapter);
+
+      document.getElementById('quiz-chapter-label').textContent = ch ? ch.name : `第0${q.chapter}章`;
+      const badge = document.getElementById('quiz-badge');
+      if (q.isQuiz) badge.classList.remove('hidden');
+      else badge.classList.add('hidden');
+
+      document.getElementById('quiz-score-live').textContent = `正解: ${currentSession.score}`;
+      document.getElementById('quiz-progress-text').textContent = `${idx} / ${total}`;
+      document.getElementById('quiz-progress-bar').style.width = `${(idx / total) * 100}%`;
+      document.getElementById('quiz-q-meta').textContent = `QUESTION ${String(idx).padStart(2, '0')} / ID:${q.id}`;
+      document.getElementById('quiz-question-text').textContent = q.q;
+
+      // 選択肢をシャッフル（正解インデックスも保持）
+      const indexedChoices = q.choices.map((text, originalIdx) => ({
+        text,
+        isCorrect: originalIdx === q.answer
+      }));
+      currentSession.currentShuffledChoices = shuffle(indexedChoices);
+
+      const choicesContainer = document.getElementById('choices-container');
+      choicesContainer.innerHTML = currentSession.currentShuffledChoices.map((c, i) => `
+        <button id="choice-btn-${i}" onclick="submitAnswer(${i})" class="btn-lift w-full bg-white hover:bg-teal-50 border-2 border-slate-200 hover:border-teal-500 rounded-xl p-4 sm:p-5 text-left flex items-center space-x-3 soft-shadow transition-all">
+          <span class="w-8 h-8 rounded-lg bg-slate-100 text-navy-900 font-black text-sm flex items-center justify-center shrink-0 choice-num">${i + 1}</span>
+          <span class="text-sm sm:text-base font-bold text-slate-800 leading-snug">${c.text}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('feedback-card').classList.add('hidden');
+      currentSession.answered = false;
+    }
+
+    function submitAnswer(choiceIdx) {
+      if (currentSession.answered) return;
+      currentSession.answered = true;
+
+      const q = currentSession.questions[currentSession.currentIndex];
+      const chosen = currentSession.currentShuffledChoices[choiceIdx];
+      const isCorrect = chosen.isCorrect;
+
+      // 選択肢のハイライト＆無効化
+      currentSession.currentShuffledChoices.forEach((c, i) => {
+        const btn = document.getElementById(`choice-btn-${i}`);
+        btn.disabled = true;
+        btn.classList.remove('hover:bg-teal-50', 'hover:border-teal-500', 'btn-lift');
+
+        if (c.isCorrect) {
+          btn.classList.remove('border-slate-200', 'bg-white');
+          btn.classList.add('border-emerald-500', 'bg-emerald-50');
+          btn.querySelector('.choice-num').className = 'w-8 h-8 rounded-lg bg-emerald-500 text-white font-black text-sm flex items-center justify-center shrink-0';
+        } else if (i === choiceIdx && !isCorrect) {
+          btn.classList.remove('border-slate-200', 'bg-white');
+          btn.classList.add('border-rose-500', 'bg-rose-50');
+          btn.querySelector('.choice-num').className = 'w-8 h-8 rounded-lg bg-rose-500 text-white font-black text-sm flex items-center justify-center shrink-0';
+        } else {
+          btn.classList.add('opacity-60');
+        }
+      });
+
+      // 統計更新
+      userStats.totalAnswered++;
+      if (isCorrect) {
+        currentSession.score++;
+        userStats.totalCorrect++;
+        if (!userStats.masteredIds.includes(q.id)) {
+          userStats.masteredIds.push(q.id);
+        }
+        userStats.wrongIds = userStats.wrongIds.filter(id => id !== q.id);
+      } else {
+        currentSession.wrongList.push(q);
+        if (!userStats.wrongIds.includes(q.id)) {
+          userStats.wrongIds.push(q.id);
+        }
+      }
+      saveStats();
+
+      document.getElementById('quiz-score-live').textContent = `正解: ${currentSession.score}`;
+
+      // フィードバック表示
+      const fbCard = document.getElementById('feedback-card');
+      const fbIcon = document.getElementById('feedback-icon');
+      const fbTitle = document.getElementById('feedback-title');
+      const fbTag = document.getElementById('feedback-answer-tag');
+      const fbExp = document.getElementById('feedback-exp');
+
+      if (isCorrect) {
+        fbCard.className = 'rounded-2xl p-5 sm:p-6 soft-shadow border-2 border-emerald-400 bg-emerald-50 animate-pop';
+        fbIcon.textContent = '〇';
+        fbIcon.className = 'text-2xl font-black text-emerald-600';
+        fbTitle.textContent = '正解！';
+        fbTitle.className = 'text-lg sm:text-xl font-black text-emerald-700';
+        fbTag.textContent = 'MASTERED';
+        fbTag.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-200 text-emerald-800';
+      } else {
+        fbCard.className = 'rounded-2xl p-5 sm:p-6 soft-shadow border-2 border-rose-400 bg-rose-50 animate-pop';
+        fbIcon.textContent = '×';
+        fbIcon.className = 'text-2xl font-black text-rose-600';
+        fbTitle.textContent = '不正解…';
+        fbTitle.className = 'text-lg sm:text-xl font-black text-rose-700';
+        fbTag.textContent = `正解：${q.choices[q.answer]}`;
+        fbTag.className = 'text-xs font-bold px-3 py-1 rounded-full bg-rose-200 text-rose-800';
+      }
+
+      fbExp.textContent = q.exp;
+
+      const btnNext = document.getElementById('btn-next');
+      if (currentSession.currentIndex + 1 >= currentSession.questions.length) {
+        btnNext.innerHTML = '結果を見る <span class="hidden sm:inline text-xs font-normal opacity-75 ml-2">(Enter / Space)</span>';
+      } else {
+        btnNext.innerHTML = '次の問題へ <span class="hidden sm:inline text-xs font-normal opacity-75 ml-2">(Enter / Space)</span>';
+      }
+
+      fbCard.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      if (!currentSession.answered) return;
+      currentSession.currentIndex++;
+      if (currentSession.currentIndex >= currentSession.questions.length) {
+        showResults();
+      } else {
+        renderQuestion();
+      }
+    }
+
+    // =========================================================================
+    // 結果画面
+    // =========================================================================
+    function showResults() {
+      showScreen('result-screen');
+      const total = currentSession.questions.length;
+      const score = currentSession.score;
+      const acc = Math.round((score / total) * 100);
+
+      document.getElementById('result-mode-label').textContent = currentSession.modeLabel;
+      document.getElementById('result-score').textContent = score;
+      document.getElementById('result-total').textContent = total;
+      document.getElementById('result-accuracy').textContent = `正答率 ${acc}%`;
+
+      let msg = '';
+      if (acc === 100) msg = '完璧です！素晴らしい理解度です！';
+      else if (acc >= 80) msg = '合格圏内です！このまま習熟度100%を目指しましょう。';
+      else if (acc >= 60) msg = 'まずまずの出来です。間違えた問題を復習して定着させましょう。';
+      else msg = '赤文字の重要語句を中心に、もう一度復習してみましょう！';
+      document.getElementById('result-message').textContent = msg;
+
+      const wrongSec = document.getElementById('result-wrong-section');
+      const wrongList = document.getElementById('result-wrong-list');
+      const btnResultReview = document.getElementById('btn-result-review');
+
+      if (currentSession.wrongList.length === 0) {
+        wrongSec.classList.add('hidden');
+        btnResultReview.classList.add('hidden');
+      } else {
+        wrongSec.classList.remove('hidden');
+        btnResultReview.classList.remove('hidden');
+        document.getElementById('result-wrong-count').textContent = currentSession.wrongList.length;
+
+        wrongList.innerHTML = currentSession.wrongList.map(q => {
+          const ch = CHAPTERS.find(c => c.id === q.chapter);
+          return `
+            <div class="border border-rose-100 bg-rose-50/50 rounded-xl p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
+                <span class="font-bold text-navy-900">${ch ? ch.name : ''}${q.isQuiz ? ' [小テスト]' : ''}</span>
+                <span class="font-bold px-2.5 py-0.5 rounded-full bg-white border border-rose-200 text-rose-700">正解：${q.choices[q.answer]}</span>
+              </div>
+              <p class="font-bold text-sm sm:text-base text-navy-950 mb-2">${q.q}</p>
+              <p class="text-xs sm:text-sm text-slate-600 bg-white rounded-lg p-3 border border-slate-100">${q.exp}</p>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // =========================================================================
+    // キーボード操作（1〜4 / Enter / Space）
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+      const quizScreen = document.getElementById('quiz-screen');
+      if (quizScreen.classList.contains('hidden')) return;
+
+      if (!currentSession.answered) {
+        if (['1', '2', '3', '4'].includes(e.key)) {
+          e.preventDefault();
+          const idx = parseInt(e.key, 10) - 1;
+          if (idx < currentSession.currentShuffledChoices.length) {
+            submitAnswer(idx);
+          }
+        }
+      } else {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          nextQuestion();
+        }
+      }
+    });
+
+    // =========================================================================
+    // リセットモーダル
+    // =========================================================================
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+    function confirmReset() {
+      userStats = { totalAnswered: 0, totalCorrect: 0, masteredIds: [], wrongIds: [] };
+      saveStats();
+      updateHomeUI();
+      closeResetModal();
+    }
+
+    // 初期化
+    window.addEventListener('DOMContentLoaded', () => {
+      renderChapterButtons();
+      loadStats();
+    });
+  </script>
+</body>
+</html>
